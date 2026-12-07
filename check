@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs the tests and the CLI on the made-up samples. Offline, no file writes.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m yaml_scalar_check --table > /dev/null
+python3 -B -m yaml_scalar_check samples/clean.yaml samples/ci-settings.yaml samples/not-read.yaml > /dev/null
+for f in countries numbers dates; do
+  set +e
+  python3 -B -m yaml_scalar_check "samples/$f.yaml" > /dev/null
+  code=$?
+  set -e
+  if [ "$code" -ne 1 ]; then
+    echo "expected exit 1 for samples/$f.yaml, got $code" >&2
+    exit 1
+  fi
+done
+echo "yaml-scalar-check: all checks passed"

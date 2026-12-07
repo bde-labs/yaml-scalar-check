@@ -1,0 +1,10 @@
+# Made-up file with parts outside the subset.
+base: &base
+  level: debug
+copy: *base
+note: |
+  010 stays text here
+  because it is a block scalar
+label: !!str 010
+---
+second: document

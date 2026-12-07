@@ -1,0 +1,8 @@
+# Made-up file with nothing to flag.
+title: demo
+enabled: true
+count: 3
+answer: "yes"
+items:
+  - alpha
+  - beta

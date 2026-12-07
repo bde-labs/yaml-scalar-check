@@ -1,0 +1,3 @@
+# Made-up shipping table.
+ship_to: [GB, NO, SE, FI]
+default: "NO"

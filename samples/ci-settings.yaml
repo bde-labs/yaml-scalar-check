@@ -1,0 +1,11 @@
+# Made-up CI settings for a demo project.
+name: demo build
+on: [push]
+jobs:
+  test:
+    runs-on: demo-runner
+    python: 3.10
+    node: 22
+    steps:
+      - name: check
+        run: make check
